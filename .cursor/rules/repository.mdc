@@ -1,0 +1,6 @@
+---
+description: Instructions for maintaining and installing this portable 3D character skill
+alwaysApply: true
+---
+Read `AGENTS.md` before modifying this repository or setting up its tools.
+The reusable production workflow is `skills/game-character-workflow/SKILL.md`.

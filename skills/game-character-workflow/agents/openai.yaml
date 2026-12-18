@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Character Workflow"
+  short_description: "3D-Charaktere von Referenz bis geprüftem Spieleexport"
+  default_prompt: "Nutze $game-character-workflow, um diesen Charakter anhand der Referenzen und Projektvorgaben als geprüftes 3D-Spielmodell umzusetzen."

@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "track": "geometry",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "repetitions": 1,
+  "timeout_seconds": 3600,
+  "backends": [
+    {
+      "id": "hunyuan21",
+      "tool_home": "~/.local/share/3d-character-skill/hunyuan21",
+      "device": "mps",
+      "settings": {}
+    },
+    {
+      "id": "trellis2mlx",
+      "tool_home": "~/.local/share/3d-character-skill/trellis2mlx",
+      "device": "mlx",
+      "settings": {}
+    }
+  ],
+  "cases": [
+    {
+      "id": "stylized-character",
+      "category": "stylized_character",
+      "reference_provenance": "Supply an observed, authoritative front image; hidden surfaces are inferred.",
+      "inputs": {
+        "front": "inputs/stylized-character/front.png"
+      }
+    },
+    {
+      "id": "realistic-head",
+      "category": "organic_closeup",
+      "reference_provenance": "Supply an observed, authoritative front image; hidden surfaces are inferred.",
+      "inputs": {
+        "front": "inputs/realistic-head/front.png"
+      }
+    },
+    {
+      "id": "armored-character",
+      "category": "layered_character",
+      "reference_provenance": "Supply an observed, authoritative front image; hidden surfaces are inferred.",
+      "inputs": {
+        "front": "inputs/armored-character/front.png"
+      }
+    },
+    {
+      "id": "mechanical-prop",
+      "category": "hard_surface",
+      "reference_provenance": "Supply an observed, authoritative front image; hidden surfaces are inferred.",
+      "inputs": {
+        "front": "inputs/mechanical-prop/front.png"
+      }
+    },
+    {
+      "id": "open-chair",
+      "category": "thin_open_surfaces",
+      "reference_provenance": "Supply an observed, authoritative front image; hidden surfaces are inferred.",
+      "inputs": {
+        "front": "inputs/open-chair/front.png"
+      }
+    },
+    {
+      "id": "foliage",
+      "category": "organic_thin_surfaces",
+      "reference_provenance": "Supply an observed, authoritative front image; hidden surfaces are inferred.",
+      "inputs": {
+        "front": "inputs/foliage/front.png"
+      }
+    }
+  ]
+}
