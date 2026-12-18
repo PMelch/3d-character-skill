@@ -1,14 +1,14 @@
 # 3D Character Skill
 
-Ein portabler Agent Skill für die Erstellung von 3D-Spielcharakteren: von
-Referenzbildern und Rekonstruktion über Texturen, Rigging und Animation bis zur
-Prüfung des tatsächlich exportierten Assets. Für **Codex, Claude Code, Gemini CLI
-und Cursor/Grok Build**.
+A portable Agent Skill for creating 3D game characters: reference images,
+reconstruction, textures, rigging, animation, and validation of the exported
+asset. Supports **Codex, Claude Code, Gemini CLI, and Cursor/Grok Build**.
 
-Das Repo enthält den Workflow und die eigenen Werkzeuge — keine Modellgewichte,
-Python-Umgebungen, Blender-Installation, Konten oder privaten Projekt-Assets.
+This repository includes the workflow and custom tools. Model weights, Python
+environments, Blender, accounts, and private project assets are installed or
+provided separately.
 
-## Auf dem anderen Rechner starten
+## Get started on another computer
 
 ```sh
 git clone https://github.com/PMelch/3d-character-skill.git
@@ -16,122 +16,121 @@ cd 3d-character-skill
 python3 scripts/install_skill.py
 ```
 
-Der Installer fragt, wohin der Skill soll:
+The installer asks where to store the skill:
 
 1. `.agent/skills`
 2. `.claude/skills`
 3. `.config/ai-skills`
 
-Standardmäßig beziehen sich diese Pfade auf dein Benutzerverzeichnis. Für ein
-Projekt: `python3 scripts/install_skill.py --scope project --project /pfad/zum/spiel`.
-Zusätzliche Erkennungslinks sorgen dafür, dass die Clients den gewählten
-Ablageort finden. `.agent/skills` ist dabei absichtlich nicht das offizielle
-`.agents/skills`. Ohne Symlink-Rechte werden Kopien verwendet. Bestehende,
-abweichende Skills werden nicht still überschrieben; `--update` behält Backups.
+By default, these paths are relative to your home directory. For a project, use
+`python3 scripts/install_skill.py --scope project --project /path/to/your/game`.
+Discovery links register the chosen location with the supported clients.
+`.agent/skills` is intentionally distinct from the official `.agents/skills`.
+When symlinks are unavailable, the installer uses copies. Existing skills with
+different contents are preserved; `--update` creates backups before replacing them.
 
-Danach den Agenten neu laden und im Skill-Menü nach `game-character-workflow`
-suchen. Ein geeigneter erster Auftrag:
+Reload your agent and find `game-character-workflow` in its skill menu. Suggested
+first request:
 
-> Nutze game-character-workflow. Lies zuerst references/setup.md, prüfe diesen
-> Rechner und richte die passenden Tools ein. Frage mich, wenn ein lokaler Login
-> oder eine Modellfreigabe erforderlich ist. Erstelle noch keinen Charakter.
+> Use game-character-workflow. Read references/setup.md first, inspect this
+> computer, and install the appropriate tools. Ask me when a local login or model
+> access approval is required. Do not create a character yet.
 
-Für einen nichtinteraktiven Agenten, beispielsweise:
+For noninteractive installation, for example:
 
 ```sh
 python3 scripts/install_skill.py --layout ai-skills --register codex claude gemini cursor grok
 ```
 
-Beim optionalen `--mode symlink` muss der Checkout am selben Ort bleiben.
-Die Standardkopie ist vom Checkout unabhängig.
+With optional `--mode symlink`, keep the checkout at the same location.
+The default copy works independently of the checkout.
 
-Weitere Optionen: `--target /eigener/skills-ordner`, `--register none`,
-`--register grok-cli`, `--mode symlink`. `--target` bezeichnet den übergeordneten
-Skills-Ordner; der Installer hängt `game-character-workflow` an.
+Other options: `--target /custom/skills-directory`, `--register none`,
+`--register grok-cli`, and `--mode symlink`. `--target` names the parent skills
+directory; the installer appends `game-character-workflow`.
 
-## Was enthalten ist
+## Included tools
 
-| Werkzeug / Backend | Zweck | Laufzeit |
+| Tool / backend | Purpose | Runtime |
 | --- | --- | --- |
-| Hunyuan3D-2mv | Rekonstruktion aus vier Ansichten | PyTorch, MPS / CUDA / CPU |
-| Hunyuan3D 2.1 Shape | Geometrie aus einem Bild | PyTorch, MPS / CUDA / CPU |
-| TRELLIS.2 MLX | Native Apple-Rekonstruktion und PBR-Export | Apple Silicon, MLX/Metal |
-| TRELLIS.2 CUDA | Offizielle Microsoft-Pipeline | Linux, NVIDIA CUDA |
-| Paint 2.1 Adapter | Separate Texturierung eines statischen Meshes | Apple Silicon, MPS; experimentell |
-| Blender-Skripte | Retopologie, Projektion, Atlas und Budget-Export | Native Blender-Installation |
-| Benchmark-Runner | Wiederholbare Objekt-/Modellvergleiche | Getrennte Prozesse und Modellumgebungen |
+| Hunyuan3D-2mv | Reconstruction from four views | PyTorch, MPS / CUDA / CPU |
+| Hunyuan3D 2.1 Shape | Geometry from a single image | PyTorch, MPS / CUDA / CPU |
+| TRELLIS.2 MLX | Native Apple reconstruction and PBR export | Apple Silicon, MLX/Metal |
+| TRELLIS.2 CUDA | Official Microsoft pipeline | Linux, NVIDIA CUDA |
+| Paint 2.1 adapter | Separate texturing of a static mesh | Apple Silicon, MPS; experimental |
+| Blender scripts | Retopology, projection, atlases, and budgeted export | Native Blender installation |
+| Benchmark runner | Repeatable object/model comparisons | Separate processes and model environments |
 
-Der Skill beschreibt Rigging, Gesicht, Animation und Engine-Abnahme. Die
-Rekonstruktionsskripte erzeugen **statische Ausgangsmodelle**; ein automatisch
-fertig geriggter Spielecharakter wird dadurch nicht versprochen.
+The skill covers rigging, facial performance, animation, and engine acceptance.
+The reconstruction scripts produce **static starting models**; they do not
+automatically deliver a fully rigged, game-ready character.
 
-## Tools einrichten
+## Set up the tools
 
-Python 3.10+ zum Starten, Git und [uv](https://docs.astral.sh/uv/getting-started/installation/)
-werden benötigt; die Installer richten eigene Python-Versionen pro Backend ein.
-Für Rekonstruktion unter Windows bitte WSL2/Linux verwenden. Eine lokale
-Skill-Installation allein installiert noch keine Modelle.
+Start with Python 3.10+, Git, and
+[uv](https://docs.astral.sh/uv/getting-started/installation/). The installers create
+separate Python environments for each backend. Use WSL2/Linux for reconstruction
+on Windows. Installing the skill files does not install model runtimes or weights.
 
 ```sh
 SKILL="$PWD/skills/game-character-workflow"
 python3 "$SKILL/scripts/setup_environment.py" doctor
 
-# Apple Silicon: zuerst nur Laufzeit, ohne große Downloads
+# Apple Silicon: install the runtime first, without large model downloads
 python3 "$SKILL/scripts/setup_environment.py" install --backend trellis2mlx --runtime-only
 
-# Login im eigenen Terminal, Token nur dort eingeben
+# Log in from your own terminal; enter the token only there
 python3 "$SKILL/scripts/setup_environment.py" auth --backend trellis2mlx --interactive
 python3 "$SKILL/scripts/setup_environment.py" auth --backend trellis2mlx
 
-# Erst nach Modellfreigabe: Gewichte herunterladen und prüfen
+# After model access is approved, download and verify the weights
 python3 "$SKILL/scripts/setup_environment.py" install --backend trellis2mlx
 python3 "$SKILL/scripts/setup_environment.py" verify-weights --backend trellis2mlx --online-checksums
 python3 "$SKILL/scripts/setup_environment.py" probe --backend trellis2mlx
 ```
 
-Die Beispiele gelten für eine POSIX-Shell. `SKILL` kann stattdessen auf die
-installierte Kopie zeigen. Standardablage der Laufzeiten:
-`~/.local/share/3d-character-skill`; `CHARACTER_TOOL_ROOT` oder `--tool-root`
-ändert sie. Jede Modellumgebung bleibt getrennt.
+These examples use a POSIX shell. `SKILL` may instead point to the installed
+copy. Runtimes default to `~/.local/share/3d-character-skill`; change that with
+`CHARACTER_TOOL_ROOT` or `--tool-root`. Each backend environment stays separate.
 
-TRELLIS benötigt die Freigabe für exakt
+TRELLIS requires approval for exactly
 [facebook/dinov3-vitl16-pretrain-lvd1689m](https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m).
-Ein Read-Token reicht für Downloads, ersetzt aber nicht die Modellfreigabe.
-Anträge können auf Prüfung warten. Accounts und Tokens werden nicht zwischen
-Rechnern übertragen. Details und Befehle für Linux, Blender, andere Backends und
-Paint stehen in der [Setup-Anleitung für Agenten und Menschen](skills/game-character-workflow/references/setup.md).
+A Read token is sufficient for downloads, but does not replace model access
+approval. Requests may remain pending. Accounts and tokens are not transferred
+between computers. Linux, Blender, other backends, and Paint are covered in the
+[setup guide for agents and humans](skills/game-character-workflow/references/setup.md).
 
-## Benchmarks und echte Abnahme
+## Benchmarks and asset acceptance
 
-Die [Suite-Vorlage](skills/game-character-workflow/assets/benchmark-suite.example.json)
-enthält bewusst keine Bilder. Trage eigene, bereits freigestellte Referenzen und
-die tatsächlichen Tool-Pfade ein. Ein Vorabplan führt keine Inferenz aus:
+The [suite template](skills/game-character-workflow/assets/benchmark-suite.example.json)
+contains no images. Supply your own masked references and actual tool paths.
+A preflight plan runs no inference:
 
 ```sh
 python3 "$SKILL/scripts/benchmark_reconstruction.py" \
-  --suite meine-suite.json --output results/plan --preflight
-# Mit vorhandenen Eingaben und einem frischen Ausgabeordner:
+  --suite my-suite.json --output results/plan --preflight
+# With real inputs and a fresh output directory:
 python3 "$SKILL/scripts/benchmark_reconstruction.py" \
-  --suite meine-suite.json --output results/vergleich-01 --execute
+  --suite my-suite.json --output results/comparison-01 --execute
 ```
 
-Einzelbild- und Mehransichtsverfahren sowie Shape-only- und PBR-Laufzeiten
-bleiben getrennt. Berichte enthalten Einstellungen, Hashes, Geometrie und Fehler;
-visuelle Qualität und Engine-Verhalten brauchen echte Render-/Importprüfungen.
-[Benchmark-Details](skills/game-character-workflow/references/model-benchmarks.md).
+Single-image and multiview comparisons, and shape-only and PBR timings, remain
+separate. Reports record settings, hashes, geometry, and failures. Visual quality
+and engine behavior require actual rendering and import checks.
+[Benchmark details](skills/game-character-workflow/references/model-benchmarks.md).
 
-## Für Mitwirkende und andere Agenten
+## Contributors and other agents
 
-- [AGENTS.md](AGENTS.md): Repository pflegen und einen neuen Rechner einrichten.
-- [Recherche: portable Skills, Stand 18.12.2026](docs/research/2026-12-18-portable-agent-skills.md): Primärquellen und Kompatibilitätsentscheidungen.
-- [Validierung](docs/VALIDATION.md): Was geprüft wird und was offen bleibt.
-- [Drittanbieter](THIRD_PARTY.md): Modell-/Toolquellen und getrennte Lizenzen.
+- [AGENTS.md](AGENTS.md): maintain the repository and set up another computer.
+- [Portable skills research, as of December 18, 2026](docs/research/2026-12-18-portable-agent-skills.md): primary sources and compatibility decisions.
+- [Validation](docs/VALIDATION.md): completed checks and remaining limits.
+- [Third-party components](THIRD_PARTY.md): tool/model sources and separate licenses.
 
 ```sh
 python3 scripts/check_repository.py
 python3 -m unittest discover -s tests -v
 ```
 
-MIT für den eigenen Code und die Dokumentation. Heruntergeladene Tools und
-Modelle behalten ihre jeweiligen Lizenzen. Private Deploy-Keys und Tokens gehören
-nicht in dieses Repo; zum Klonen des öffentlichen Repos ist kein GitHub-Login nötig.
+Repository-authored code and documentation use MIT. Downloaded tools and models
+retain their own licenses. Keep private deploy keys and tokens outside this
+repository. Cloning the public repository requires no GitHub login.

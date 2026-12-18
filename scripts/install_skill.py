@@ -59,14 +59,14 @@ def prompt_destination():
     if not sys.stdin.isatty():
         raise ValueError('Interactive installation needs a terminal. Specify --layout or --target for an agent/CI.')
     choices = list(LAYOUTS)
-    print('Wohin soll der Skill?')
+    print('Where should the skill be installed?')
     for i, key in enumerate(choices, 1):
         print(f'  {i}. {LAYOUTS[key]}')
     while True:
-        selected = input('Ziel [1-3]: ').strip()
+        selected = input('Destination [1-3]: ').strip()
         if selected in ('1', '2', '3'):
             return choices[int(selected)-1]
-        print('Bitte 1, 2 oder 3 eingeben.')
+        print('Please enter 1, 2, or 3.')
 
 
 def main(argv=None):

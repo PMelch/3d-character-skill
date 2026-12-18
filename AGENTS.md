@@ -16,6 +16,11 @@ Never answer an interactive login prompt for the user or ask for a token in chat
 Explain the exact local command/browser step, preserve completed work, and
 continue independent setup while model approval is pending.
 
+## Language
+
+Write all repository documentation, instructions, examples, code comments,
+installer prompts, and UI metadata in English.
+
 ## Work on the skill
 
 Read `SKILL.md` before changing production behavior. Preserve model/source pins,
