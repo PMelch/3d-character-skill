@@ -116,6 +116,13 @@ class SetupTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp,self.assertRaisesRegex(ValueError,'Install the runtime first'):
             setup.runtime_command('hunyuan21',Path(temp),'print(1)')
 
+    def test_repository_decoding_ignores_windows_system_encoding(self):
+        original=Path.read_text
+        def windows_default(path,encoding=None,errors=None):
+            return original(path,encoding=encoding or 'cp1252',errors=errors)
+        with patch.object(Path,'read_text',windows_default):
+            self.assertEqual(check_repository.check(),[])
+
     def test_packaged_repository(self):
         self.assertEqual(check_repository.check(),[])
 

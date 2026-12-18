@@ -14,7 +14,7 @@ BANNED={'.glb','.gltf','.blend','.obj','.safetensors','.ckpt','.pt','.pth','.npz
 def check(root=ROOT):
     errors=[]
     skill=root/'skills/game-character-workflow'
-    text=(skill/'SKILL.md').read_text()
+    text=(skill/'SKILL.md').read_text(encoding='utf-8')
     if not text.startswith('---\n'):
         errors.append('Missing YAML frontmatter')
     else:
@@ -33,7 +33,7 @@ def check(root=ROOT):
         if path.suffix in BANNED or path.name in ('.DS_Store','.env'):
             errors.append(f'Local/binary payload: {relative}');continue
         if path.stat().st_size>2*1024*1024:errors.append(f'Unexpected large file: {relative}')
-        try:content=path.read_text()
+        try:content=path.read_text(encoding='utf-8')
         except UnicodeDecodeError:
             errors.append(f'Non-text payload: {relative}');continue
         if re.search(r'-----BEGIN (?:OPENSSH |RSA |EC )?PRIVATE KEY-----',content):

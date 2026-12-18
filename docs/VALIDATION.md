@@ -2,7 +2,7 @@
 
 ## Local packaging verification (2026-12-18)
 
-- 16 installer/setup/package tests passed.
+- 17 installer/setup/package tests passed, including a CP1252-default regression check.
 - 16 existing reconstruction/benchmark contract tests passed.
 - The real interactive installer selected `.config/ai-skills` and created working
   discovery links in a disposable project; the copied skill's doctor ran without
