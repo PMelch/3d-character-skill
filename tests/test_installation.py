@@ -90,8 +90,8 @@ class InstallerTests(unittest.TestCase):
 
 
 class SetupTests(unittest.TestCase):
-    def test_doctor_is_read_only_without_ml_or_subprocess(self):
-        with tempfile.TemporaryDirectory() as temp,patch.object(setup.subprocess,'run',side_effect=AssertionError('unexpected process')):
+    def test_doctor_does_not_launch_installers(self):
+        with tempfile.TemporaryDirectory() as temp,patch.object(setup.platform,'system',return_value='Darwin'),patch.object(setup.platform,'machine',return_value='arm64'),patch.object(setup.subprocess,'run',side_effect=AssertionError('unexpected installer process')):
             report=setup.doctor(Path(temp))
         self.assertIn('Inventory only',report['scope'])
         self.assertFalse(any(value['python_exists'] for value in report['backends'].values()))
