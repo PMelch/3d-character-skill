@@ -53,6 +53,12 @@ Default to a face texture on the head mesh. Put the eyes, brows and mouth in the
 
 When the brief asks for extended facial expression, including independently directed gaze or continuously controllable mouth and expressions, use the [extended facial head assembly](references/animation-export.md#extended-facial-head-assembly). A request for those capabilities selects this route even if the brief never uses the term “extended”.
 
+## Prepare a separate two-view head mockup
+
+For every new character with a head or a change to head shape, prepare or reuse a [two-view head sheet](references/reconstruction-texturing.md#two-view-head-sheet) from the chosen design before modeling or reconstructing the head. This applies to textured and animated faces, manual modeling and whole-body inference alike. Show a straight front view and a true 90° profile at the same scale, with the entire head visible **without neck, collar or shoulders**. Keep the sheet with the design references. If the user requests only the body views, defer the sheet until head work begins.
+
+Compare the untextured head against both views before baking. After export, review the textured face from both angles, a three-quarter close-up and the gameplay camera. Keep the original likeness check below.
+
 ## Production stages
 
 1. **Reference and parts:** Choose the authoritative full-body reference. Plan head, torso, arms with hands, legs with feet, and separate equipment as appropriate. Align view pose, orientation and relative scale. Label left/right from the character's perspective. Mirror only genuinely symmetric designs. Generated missing views remain inferred evidence. When clothing, equipment or another limb obscures a part, use [occluded-part completion](references/reconstruction-texturing.md#completing-occluded-parts-before-inference) before geometry inference.

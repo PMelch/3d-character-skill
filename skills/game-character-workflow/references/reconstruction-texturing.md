@@ -6,6 +6,13 @@ Keep an immutable reference set and raw reconstruction per part. Prepare transpa
 
 Inspect orientation, normals, fragments, broken faces and thin accessories. Compare the reference and clay render using fixed cameras and common scale; independent image scaling can hide proportion errors. Overlays or silhouette differences support visual review but cannot detect all anatomical errors. Preserve an accepted geometry baseline before color work.
 
+## Two-view head sheet
+
+1. Use the chosen turnaround and the clearest likeness reference. Save a separate high-resolution `head-two-views.png` in the character's development references. Reuse an equivalent pair if available. Identify which anatomical side is visible and which details were inferred. If image generation is unavailable, use suitable supplied views or report the missing view.
+2. Frame the upright head twice on a plain background under even light. Put the orthographic front on the left and a strict profile on the right, at eye level. Rotate only around the vertical axis. Keep the same resting expression, gaze relative to the head, hair and intentional asymmetries. Include hair tips, ears, back of skull and the full underside of the jaw. Omit neck, clothing, shoulders and anything obscuring the contour. Complete hidden areas from the other references.
+3. Align both views at a common scale. Check crown, eyes, nose base, mouth and chin heights. Resolve mismatches before shaping the head. Maintain the original width-to-depth relationship without stretching either image. Retain the full-body views for head size, pose and neck attachment. The neck omission applies only to the sheet.
+4. Match front width, cheek fullness and jaw taper, then profile depth, brow, nose, lips, chin and back of skull. Compare clay renders at matching angles and scale, and inspect the transition in three-quarter view. Check the texture around eyes, brows, nose and mouth on the exported model. For inference, separate the panels and follow the backend's supported input views. Never submit the entire sheet as one object.
+
 ## Completing occluded parts before inference
 
 Start from the approved full-character turnaround. For each part and camera, identify visible pixels, the foreground object hiding the part, and surfaces revealed by animation or equipment removal. Use a direct masked crop when the required part is fully visible. A hole left by erasing an overlapping object, or an edge introduced by the crop, can become a false boundary in the mesh.
